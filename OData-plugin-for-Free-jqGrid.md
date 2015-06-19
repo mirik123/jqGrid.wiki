@@ -1,4 +1,3 @@
-# OData plugin for Free-jqGrid
 This plugin queries odata $metadata service and automatically creates jqgrid columns.
 It is the easiest way for implementing tables with basic CRUD operations, almost no code is required.
 In addition to simple column types this plugin supports ComplexTypes as well as NavigationProperties.
