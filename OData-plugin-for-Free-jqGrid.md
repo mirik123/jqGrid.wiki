@@ -1,6 +1,6 @@
-This plugin queries odata $metadata service and automatically creates jqgrid columns.
+This plugin queries odata $metadata service and automatically generates jqgrid columns.
 It is the easiest way for implementing tables with basic CRUD operations, almost no code is required.
-In addition to simple column types this plugin supports ComplexTypes as well as NavigationProperties.
+In addition to simple column types this plugin supports odata ComplexTypes as well as odata NavigationProperties.
 Both data and metadata can be provided as `json` or `atom+xml`.
 <br/>Atom+xml data can be received in 2 formats (see `useXmlSerializer`):
 ````XML
@@ -29,7 +29,7 @@ When data is provided in `json` format the jqgrid parameters like records, page,
       }
     });
 ````
-This function generates jqgrid style columns by requesting odata $metadata. It is called by odataInit when gencolumns=true.    
+This function generates jqgrid style columns by requesting odata $metadata. It is called by `odataInit` when `gencolumns=true`.    
 ### Arguments:
            metadatatype: 'xml'             - ajax dataType, can be json, jsonp or xml(atom)
            async: false                    - set ajax sync/async for $metadata request (when calling from odataInit only async=false is supported)
@@ -52,9 +52,9 @@ This function generates jqgrid style columns by requesting odata $metadata. It i
       }
     });
 ````
-This is main plugin function. It should be called before colModel is initialized.
-When columns are defined manually it can be called from events beforeInitGrid, onInitGrid.
-When columns are created automatically it can be called from event beforeInitGrid only.
+This is the main plugin entry point function. It should be called before the `colModel` is initialized.
+When columns are defined manually it can be called from events `beforeInitGrid` or `onInitGrid`.
+When columns are created automatically it can be called from event `beforeInitGrid` only.
 ### Arguments:
            gencolumns: false               - automatically generate columns from odata $metadata (calls odataGenColModel)
            odataurl: p.url                 - required field, main odata url
@@ -84,7 +84,7 @@ When columns are created automatically it can be called from event beforeInitGri
          odataComplexType                  - column template for odata Complex type.
          odataNavigationProperty           - column template for odata Navigation property.
 ## Examples 
-### From http://www.odata.org/odata-services
+### For http://www.odata.org/odata-services
 ````JavaScript
     $("#grid").jqGrid({
         ...,
@@ -108,7 +108,7 @@ When columns are created automatically it can be called from event beforeInitGri
         }
     });
 ````
-### From https://github.com/mirik123/jqGridSamples
+### For https://github.com/mirik123/jqGridSamples
 ````JavaScript
     $("#grid").jqGrid({
         colModel: colModelDefinition,
